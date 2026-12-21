@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { MongoMemoryServer } from "mongodb-memory-server";
 import env from "./env.js";
 import { seedDatabase } from "../scripts/seedAll.js";
 
@@ -25,6 +24,7 @@ const connectDB = async () => {
   // 2. If not connected, initialize MongoMemoryServer fallback (cached 4.4.29 binary)
   if (!isConnected) {
     try {
+      const { MongoMemoryServer } = await import("mongodb-memory-server");
       console.log("🚀 Initializing embedded MongoDB server with cached binary (v4.4.29)...");
       mongodInstance = await MongoMemoryServer.create({
         binary: {
