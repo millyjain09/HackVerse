@@ -8,7 +8,7 @@ const connectDB = async () => {
   let isConnected = false;
 
   // 1. Try remote or configured MONGO_URI if present
-  if (env.MONGO_URI && !env.MONGO_URI.includes("millyjain88_db_user:mongodb@cluster0")) {
+  if (env.MONGO_URI) {
     try {
       console.log("🔄 Attempting to connect to configured MONGO_URI...");
       const conn = await mongoose.connect(env.MONGO_URI, {
@@ -21,7 +21,7 @@ const connectDB = async () => {
     }
   } else if (env.NODE_ENV === "production") {
     console.error(
-      "❌ MONGO_URI is missing (or still using the old placeholder cluster). Please set MONGO_URI in Render Environment Variables to your MongoDB Atlas connection string."
+      "❌ MONGO_URI is missing. Please set MONGO_URI in Render Environment Variables to your MongoDB Atlas connection string."
     );
     process.exit(1);
   }
