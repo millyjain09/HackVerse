@@ -11,6 +11,12 @@
   z-index: 1000;
 }
 
+@media (max-width: 991px) {
+  .navbar {
+    position: relative;
+  }
+}
+
 .navbar-inner {
   display: flex;
   justify-content: space-between;

@@ -314,22 +314,23 @@ const Certificate = () => {
         </div>
       )}
 
-      {completed.length === 0 ? (
+      {completed.filter((h) => isPresentForHackathon(h.id)).length === 0 ? (
         <div className="circle-card p-5 text-center mb-4">
           <Award size={48} style={{ color: '#2F6FED' }} className="mb-3" />
           <h3 className="h5 fw-bold mb-2 text-dark">No Certificates Available Yet</h3>
-          <p className="text-muted small mb-0">Certificates are automatically issued upon the completion of a hackathon.</p>
+          <p className="text-muted small mb-0">
+            Certificates are only shown once a hackathon is completed and an administrator marks you as <strong>Present</strong>.
+          </p>
         </div>
       ) : (
         <div className="row g-4 mb-5">
-          {/* Certificate Selector & Download List */}
+          {/* Certificate Selector & Download List (only Present hackathons) */}
           <div className="col-12 col-lg-4">
             <div className="circle-card p-3 d-flex flex-column gap-2">
               <span className="text-muted text-uppercase fw-bold px-2 mb-1" style={{ fontSize: '11px', letterSpacing: '0.05em' }}>Eligible Certificates</span>
-              {completed.map((h) => {
-                const isSelected = (activeId || completed[0].id) === h.id;
+              {completed.filter((h) => isPresentForHackathon(h.id)).map((h, _, eligibleList) => {
+                const isSelected = (activeId || eligibleList[0].id) === h.id;
                 const isDownloading = downloadingId === h.id;
-                const presentHere = isPresentForHackathon(h.id);
 
                 return (
                   <div
@@ -346,7 +347,7 @@ const Certificate = () => {
                     <div>
                       <h4 className="h6 fw-bold mb-1 text-dark">{h.name}</h4>
                       <p className="small text-muted mb-0 d-flex align-items-center gap-1" style={{ fontSize: '11px' }}>
-                        <CheckCircle2 size={12} className="text-success" /> Verified Completed
+                        <CheckCircle2 size={12} className="text-success" /> Verified Present
                       </p>
                     </div>
 
@@ -355,13 +356,13 @@ const Certificate = () => {
                         e.stopPropagation();
                         handleDownloadSingle(h);
                       }}
-                      disabled={isDownloading || !presentHere}
-                      title={!presentHere ? 'Admin must mark you as Present for this hackathon to download' : 'Download PDF'}
+                      disabled={isDownloading}
+                      title="Download PDF"
                       className="circle-btn-secondary d-flex align-items-center gap-1 py-1 px-3"
-                      style={{ fontSize: '12px', opacity: presentHere ? 1 : 0.55, cursor: presentHere ? 'pointer' : 'not-allowed' }}
+                      style={{ fontSize: '12px' }}
                     >
-                      {!presentHere ? <Lock size={12} /> : isDownloading ? <Loader2 size={12} className="spinner-border spinner-border-sm" /> : <Download size={12} />}
-                      {presentHere ? 'PDF' : 'Locked'}
+                      {isDownloading ? <Loader2 size={12} className="spinner-border spinner-border-sm" /> : <Download size={12} />}
+                      PDF
                     </button>
                   </div>
                 );
@@ -371,8 +372,8 @@ const Certificate = () => {
 
           {/* Active Certificate Preview Canvas */}
           <div className="col-12 col-lg-8">
-            {completed.map((h) => {
-              const isActive = (activeId || completed[0].id) === h.id;
+            {completed.filter((h) => isPresentForHackathon(h.id)).map((h, _, eligibleList) => {
+              const isActive = (activeId || eligibleList[0].id) === h.id;
               return (
                 <div key={h.id} style={{ display: isActive ? 'block' : 'none' }}>
                   <div className="overflow-x-auto pb-3">
@@ -382,7 +383,7 @@ const Certificate = () => {
                       hackathonName={h.name}
                       date={h.date}
                       location={h.location}
-                      certificateId={`CW-${String(h.id).slice(-6).toUpperCase()}`}
+                      certificateId={`HV-${String(h.id).slice(-6).toUpperCase()}`}
                     />
                   </div>
                 </div>
