@@ -24,9 +24,11 @@ router.post("/judge-invite/respond-token", respondJudgeInviteByToken);
 
 const rememberOAuthOrigin = (req, res, next) => {
   const origin = resolveClientOrigin(req);
+  const isProd = process.env.NODE_ENV === "production";
   res.cookie("oauth_client_origin", origin, {
     httpOnly: true,
-    sameSite: "lax",
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
     maxAge: 5 * 60 * 1000,
   });
   next();

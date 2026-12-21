@@ -34,6 +34,15 @@ export const resolveClientOrigin = (req) => {
   return process.env.CLIENT_URL || "http://localhost:5173";
 };
 
+const getCookieOptions = () => {
+  const isProd = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
+  };
+};
+
 const getDashboardPathForRole = (role) => {
   if (role === "admin") return "/admin/dashboard";
   if (role === "judge") return "/judge/dashboard";
@@ -61,9 +70,7 @@ export const login = async (req, res, next) => {
     const { token, user } = await loginUser(req.body);
 
     res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      ...getCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -80,15 +87,13 @@ export const googleCallback = async (req, res, next) => {
     const { token } = await googleLogin(req.user);
 
     res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      ...getCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
     const clientOrigin = resolveClientOrigin(req);
-    res.clearCookie("oauth_client_origin");
-    return res.redirect(`${clientOrigin}${getDashboardPathForRole(req.user.role)}`);
+    res.clearCookie("oauth_client_origin", getCookieOptions());
+    return res.redirect(`${clientOrigin}${getDashboardPathForRole(req.user.role)}#token=${encodeURIComponent(token)}`);
   } catch (error) {
     next(error);
   }
@@ -168,14 +173,12 @@ export const githubCallback = async (req, res, next) => {
     const { token } = await googleLogin(user);
 
     res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      ...getCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
-    res.clearCookie("oauth_client_origin");
-    return res.redirect(`${clientOrigin}${getDashboardPathForRole(user.role)}`);
+    res.clearCookie("oauth_client_origin", getCookieOptions());
+    return res.redirect(`${clientOrigin}${getDashboardPathForRole(user.role)}#token=${encodeURIComponent(token)}`);
   } catch (error) {
     console.log("GitHub callback error:", error.response?.data || error.message);
     next(error);
@@ -388,11 +391,7 @@ export const respondJudgeInviteByToken = async (req, res, next) => {
 };
 
 export const logout = (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-  });
+  res.clearCookie("token", getCookieOptions());
 
   return res
     .status(200)

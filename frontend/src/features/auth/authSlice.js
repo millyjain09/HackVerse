@@ -41,6 +41,15 @@ export const loadUser = createAsyncThunk(
   "auth/loadUser",
   async (_, thunkAPI) => {
     try {
+      if (typeof window !== "undefined" && window.location.hash.includes("token=")) {
+        const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        const oauthToken = params.get("token");
+        if (oauthToken) {
+          localStorage.setItem("token", oauthToken);
+          localStorage.setItem("devdash_token", oauthToken);
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      }
       const response = await getCurrentUser();
       return response.data;
     } catch {

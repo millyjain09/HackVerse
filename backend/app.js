@@ -17,6 +17,9 @@ import announcementRoutes from './routes/announcement.routes.js';
 
 const app = express();
 
+// Trust reverse proxy (Render / Vercel / Nginx) for secure cookies & IPs
+app.set("trust proxy", 1);
+
 // Security Headers
 app.use(helmet());
 
