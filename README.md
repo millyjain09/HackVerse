@@ -1,139 +1,454 @@
-# HackVerse — Hackathon Management Portal
 
-A full-stack Progressive Web App (PWA) for organizing, managing, and participating in hackathons—connecting **Admins**, **Participants**, and **Judges** in one unified platform.
+<div align="center">
 
-- **Live Frontend (Vercel):** https://hack-verse-zeta.vercel.app/
-- **Live Backend (Render):** https://hackverse-wqbz.onrender.com/
+#  HackVerse
 
----
+### Discover. Collaborate. Innovate.
 
-## Features
+A modern, full-stack Hackathon Management Platform that connects participants, organizers, and judges through a unified digital ecosystem.
 
-### Public Website & Authentication
-- Landing page with hackathon overview, benefits, and event listings
-- Email & password login/signup plus **Google** and **GitHub** OAuth (`Passport.js`)
-- Public Judge Invitation acceptance page (`/judge-invite/accept`) with automated credential delivery
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)
 
-### Participant Portal
-- **Dashboard & Explorer:** Browse hackathons, view rules, team size limits, and live announcements
-- **4-Step Team Registration with Email OTP:** Create a new squad or join via invite code, verify email with a 6-digit OTP (60s validity), and register
-- **My Teams & Workspace:** Manage squad members, share invite codes, and track team validity
-- **Project Submissions & Application Tracker:** Submit project details, repos, live demo, and pitch video; track review status and judge feedback
-- **Profile:** Manage bio, skills, education, social links, and profile completion strength
-- **Certificates:** Download verified A4 PDF certificates once a hackathon completes and an admin marks the participant **Present** for that hackathon
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_HackVerse-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://hack-verse-zeta.vercel.app/)
+[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://hackverse-wqbz.onrender.com/)
 
-### Judge Portal
-- **Invitation Acceptance Flow:** Invited judges receive an email link and must accept before gaining access and receiving login credentials
-- **Evaluation Dashboard:** Filter pending vs. scored projects, evaluate using a 4-dimension rubric (Innovation, UI/UX, Technical Architecture, Feasibility — 0–25 each), and submit feedback
-
-### Admin Portal
-- **Dashboard & Reports:** Real-time metrics, registration charts, and submission analytics
-- **Hackathon & Team Management:** Create/edit hackathons and monitor team validity
-- **Judge Management:** Invite judges via email, view pending/approved status, approve/reject, or remove
-- **Submissions & Score Override:** Inspect project deliverables by hackathon folder and edit judge scores/feedback
-- **Per-Hackathon Attendance:** Mark participants **Present / Absent** separately for each hackathon (controls certificate eligibility)
-- **Users, Roles, Announcements & Settings**
-
-### Progressive Web App (PWA)
-- Installable on desktop and mobile (`manifest.webmanifest`, `pwa-192.png`, `pwa-512.png`, and `sw.js` service worker)
+</div>
 
 ---
 
-## Tech Stack
+## 📌 Overview
 
-- **Frontend:** React 19, Vite, React Router, Redux Toolkit, Axios, Tailwind CSS, Bootstrap 5, Lucide Icons, Chart.js, Recharts, Framer Motion, jsPDF, html2canvas
-- **Backend:** Node.js, Express 5, Mongoose, JWT, `bcryptjs`, Passport (`passport-google-oauth20`, `passport-github2`), `express-validator`, Helmet, CORS
-- **Database:** MongoDB Atlas (with `mongodb-memory-server` automatic local fallback + sample data seeding)
-- **Email:** Brevo / Resend HTTPS API (for cloud hosts like Render) and Nodemailer Gmail SMTP
+**HackVerse** is a full-stack Progressive Web Application designed to simplify the complete hackathon lifecycle — from event discovery and team registration to project evaluation, attendance management, and certificate generation.
+
+The platform provides dedicated role-based portals for **Participants, Admins, and Judges**, ensuring a seamless and organized hackathon experience.
 
 ---
 
-## Project Structure
+## 🌐 Live Deployment
 
-```text
-├── backend/
-│   ├── config/          # DB connection (Atlas + local fallback), env, Passport OAuth
-│   ├── controllers/     # Auth, registration/OTP, hackathon controllers
-│   ├── middleware/      # JWT protect, role authorization, error handler
-│   ├── models/          # User, Hackathon, Team, Submission, Announcement, Otp
-│   ├── routes/          # auth, admin, hackathons, registration, submission, team, announcement
-│   ├── scripts/         # Seed scripts (seedAdmin, seedAll)
-│   ├── services/        # Auth service
-│   ├── tests/           # API & Playwright E2E QA suites
-│   └── utils/           # Mailer (Brevo/Resend/SMTP), JWT, team validation, ApiError/ApiResponse
-├── frontend/
-│   ├── public/          # PWA manifest, service worker (sw.js), icons
-│   └── src/             # Pages (public, participant, judge, admin), components, services, styles
-├── dev.js               # Runs backend & frontend concurrently for local dev
-└── package.json
+| Service | Platform | Link |
+|---|---|---|
+| Frontend | Vercel | [Explore HackVerse](https://hack-verse-zeta.vercel.app/) |
+| Backend | Render | [Backend Server](https://hackverse-wqbz.onrender.com/) |
+| Database | MongoDB Atlas | Cloud Database |
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 🔐 Secure Authentication | JWT, Google OAuth, GitHub OAuth and role-based access control |
+| 👥 Team Management | Create teams, join using invite codes and manage members |
+| 📧 Email Verification | Secure registration with 6-digit OTP verification |
+| 🏆 Hackathon Management | Create, discover, register and manage hackathons |
+| 📂 Project Submission | Submit repositories, live demos and pitch videos |
+| ⚖️ Judge Evaluation | Structured evaluation and feedback system |
+| 📊 Analytics Dashboard | Registration, participation and submission insights |
+| 📋 Attendance Management | Individual attendance tracking for each hackathon |
+| 🎓 Certificate Generation | Automated PDF certificates for eligible participants |
+| 📱 PWA Support | Installable application for desktop and mobile |
+
+---
+
+## 🚀 Platform Modules
+
+### 👨‍💻 Participant Portal
+
+A dedicated workspace for participants to discover opportunities, collaborate with teammates, and showcase their projects.
+
+- Discover and explore available hackathons.
+- View event details, rules, eligibility and team size limits.
+- Register through a structured four-step registration process.
+- Create teams or join existing teams using unique invitation codes.
+- Verify registration through a 6-digit email OTP with 60-second validity.
+- Manage team members and monitor team validity.
+- Submit project details, GitHub repositories, live demos and pitch videos.
+- Track application and evaluation status.
+- Access judge feedback and evaluation results.
+- Manage personal profiles, skills, education and social links.
+- Receive announcements and event updates.
+- Download verified PDF participation certificates based on eligibility.
+
+### 🛡️ Admin Portal
+
+A centralized management dashboard providing organizers with complete control over hackathon operations.
+
+- Create, update and manage hackathons.
+- Monitor registrations, participants and teams.
+- Access dashboard metrics and registration analytics.
+- Manage users and role-based permissions.
+- Invite judges through email-based invitations.
+- Approve, reject or remove judges.
+- Monitor project submissions by hackathon.
+- Review and override evaluation scores and feedback.
+- Mark participants Present or Absent for individual hackathons.
+- Control certificate eligibility through attendance.
+- Publish announcements and manage platform settings.
+
+### ⚖️ Judge Portal
+
+A structured evaluation workspace designed to simplify project assessment.
+
+- Secure email-based invitation and acceptance workflow.
+- Automated login credential delivery after invitation acceptance.
+- Access assigned hackathon submissions.
+- Filter pending and evaluated projects.
+- Review project repositories, demos and pitch videos.
+- Evaluate projects using a standardized scoring rubric.
+- Submit scores and constructive feedback.
+
+#### Evaluation Criteria
+
+| Criteria | Maximum Score |
+|---|---:|
+| Innovation | 25 |
+| UI/UX Design | 25 |
+| Technical Architecture | 25 |
+| Feasibility | 25 |
+| **Total** | **100** |
+
+---
+
+## 🔄 Hackathon Workflow
+
+```mermaid
+flowchart TD
+    A[Admin Creates Hackathon] --> B[Participant Discovers Event]
+    B --> C[Create or Join Team]
+    C --> D[Email OTP Verification]
+    D --> E[Hackathon Registration]
+    E --> F[Project Submission]
+    F --> G[Judge Evaluation]
+    G --> H[Admin Reviews Results]
+    H --> I[Attendance Verification]
+    I --> J[Certificate Generation]
 ```
 
 ---
 
-## Local Development Setup
+## 📱 Progressive Web Application
 
-### 1. Install Dependencies
+HackVerse supports Progressive Web App functionality, providing an app-like experience across supported devices.
+
+- Installable on desktop and mobile.
+- Web application manifest.
+- Service worker integration.
+- Dedicated application icons.
+- Responsive and mobile-friendly interface.
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white)
+
+- React 19
+- Vite
+- React Router
+- Redux Toolkit
+- Axios
+- Tailwind CSS
+- Bootstrap 5
+- Framer Motion
+- Lucide Icons
+- Chart.js & Recharts
+- jsPDF & html2canvas
+
+### Backend
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
+![Passport](https://img.shields.io/badge/Passport.js-34E27A?style=flat-square&logo=passport&logoColor=black)
+
+- Node.js
+- Express.js 5
+- RESTful APIs
+- JSON Web Tokens
+- Passport.js
+- bcryptjs
+- Express Validator
+- Helmet
+- CORS
+
+### Database
+
+![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=flat-square&logo=mongoose&logoColor=white)
+
+- MongoDB Atlas
+- Mongoose ODM
+- MongoDB Memory Server for local development
+
+### Email & Authentication
+
+- Brevo Transactional Email API
+- Resend Email API
+- Nodemailer
+- Gmail SMTP
+- Google OAuth 2.0
+- GitHub OAuth
+- Email OTP Verification
+
+### Deployment & Tools
+
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-000000?style=flat-square&logo=render&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Participants] --> D[React Frontend]
+    B[Admins] --> D
+    C[Judges] --> D
+
+    D -->|REST API| E[Node.js + Express Backend]
+
+    E --> F[JWT Authentication & RBAC]
+    E --> G[Business Logic & Controllers]
+    E --> H[Passport OAuth]
+    E --> I[Email Services]
+
+    G --> J[(MongoDB Atlas)]
+    H --> K[Google OAuth]
+    H --> L[GitHub OAuth]
+    I --> M[Brevo / Resend / SMTP]
+```
+
+---
+
+## 🔒 Security & Authentication
+
+HackVerse implements multiple security mechanisms to protect user accounts and application resources.
+
+- JWT-based authentication.
+- Role-Based Access Control (RBAC).
+- Password hashing using bcryptjs.
+- Google and GitHub OAuth integration.
+- Time-limited email OTP verification.
+- Protected API endpoints.
+- Server-side request validation.
+- Secure HTTP headers using Helmet.
+- CORS configuration.
+- Environment-based credential management.
+
+---
+
+## 📂 Project Structure
+
+```text
+HackVerse/
+│
+├── backend/
+│   ├── config/           # Database, environment & OAuth configuration
+│   ├── controllers/      # Application controllers
+│   ├── middleware/       # Authentication, authorization & error handling
+│   ├── models/           # MongoDB schemas
+│   ├── routes/           # REST API endpoints
+│   ├── scripts/          # Admin & sample data seeding
+│   ├── services/         # Business logic
+│   ├── tests/            # API & end-to-end testing
+│   └── utils/            # Mailer, JWT & validation utilities
+│
+├── frontend/
+│   ├── public/
+│   │   ├── manifest.webmanifest
+│   │   ├── sw.js
+│   │   ├── pwa-192.png
+│   │   └── pwa-512.png
+│   │
+│   └── src/
+│       ├── components/   # Reusable UI components
+│       ├── pages/        # Public & role-based portal pages
+│       ├── services/     # API integration
+│       └── styles/       # Application styling
+│
+├── dev.js
+├── package.json
+└── README.md
+```
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Ensure the following tools are installed:
+
+- Node.js
+- npm
+- Git
+- MongoDB Atlas account or local development fallback
+- Email service credentials
+- Google and GitHub OAuth credentials (optional)
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repository-url>
+cd HackVerse
+```
+
+### 2. Install Dependencies
+
 ```bash
 npm install
 npm install --prefix backend
 npm install --prefix frontend
 ```
 
-### 2. Configure Environment Variables
+### 3. Configure Environment Variables
 
-Create `backend/.env` (never commit `.env` files):
+Create a `.env` file inside the `backend` directory.
+
 ```env
+# Server Configuration
 PORT=5000
 NODE_ENV=development
+
+# Database
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+
+# Authentication
+JWT_SECRET=your_secure_jwt_secret
 JWT_EXPIRES_IN=7d
 
-# Email (SMTP for local dev, or BREVO_API_KEY / RESEND_API_KEY for production)
+# Email Configuration
 EMAIL_USER=your_gmail@gmail.com
-EMAIL_PASS=your_16_char_app_password
+EMAIL_PASS=your_gmail_app_password
 BREVO_API_KEY=
 
-# Frontend URL & CORS
+# Client Configuration
 CLIENT_URL=http://localhost:5173
 CORS_ORIGIN=http://localhost:5173
 
-# OAuth (Google & GitHub)
+# Google OAuth
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 GOOGLE_CALLBACK_URL=http://localhost:5000/api/auth/google/callback
+
+# GitHub OAuth
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
 GITHUB_CALLBACK_URL=http://localhost:5000/api/auth/github/callback
 
-# Admin Seed
+# Admin Configuration
 ADMIN_NAME=Admin
 ADMIN_EMAIL=admin@hackathon.com
-ADMIN_PASSWORD=your_admin_password
+ADMIN_PASSWORD=your_secure_admin_password
 ```
 
-Create `frontend/.env`:
+Create a `.env` file inside the `frontend` directory.
+
 ```env
 VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
-### 3. Run Locally
+> Never commit `.env` files, API keys, passwords or OAuth secrets to version control.
+
+### 4. Start the Application
+
 ```bash
 npm run dev
 ```
-- **Frontend:** http://localhost:5173
-- **Backend:** http://localhost:5000
 
-*(If `MONGO_URI` is not reachable locally in development, the backend automatically starts an embedded MongoDB server and seeds sample data.)*
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000 |
+
+> In development mode, if the configured MongoDB connection is unavailable, the application can start an embedded MongoDB server and seed sample data.
 
 ---
 
-## Build & Tests
+## 🧪 Testing
+
+HackVerse includes API and end-to-end QA test suites to validate application functionality.
+
+### Run Backend API Tests
 
 ```bash
-# Frontend production build
-npm run build --prefix frontend
-
-# Backend isolated API tests
 node --test backend/tests/qa.api.test.mjs
 ```
+
+### Create Production Build
+
+```bash
+npm run build --prefix frontend
+```
+
+---
+
+## 🚀 Deployment
+
+| Component | Hosting Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Transactional Emails | Brevo / Resend |
+
+For production deployment, configure environment variables securely through the respective hosting dashboards and update OAuth callback URLs to match the deployed backend.
+
+---
+
+## 🎯 Project Highlights
+
+- End-to-end full-stack application architecture.
+- Dedicated multi-role dashboards.
+- Secure authentication and authorization workflows.
+- Automated email-based team registration.
+- Structured project submission and evaluation.
+- Per-hackathon attendance and certificate eligibility.
+- Cloud-based deployment and email integration.
+- Installable Progressive Web Application.
+- Modular and maintainable codebase.
+
+---
+
+## 👩‍💻 Developer
+
+<div align="center">
+
+### Milly Jain
+
+**Full Stack Developer | Software Engineer | AI Enthusiast**
+
+Passionate about building scalable, user-centric applications and solving real-world problems through technology.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/milly-jain/)
+[![Portfolio](https://img.shields.io/badge/HackVerse-Live_Project-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://hack-verse-zeta.vercel.app/)
+
+</div>
+
+---
+
+<div align="center">
+
+### ⭐ If you find this project useful, consider giving it a star!
+
+**Built with passion, innovation, and code.**
+
+⚡ **HackVerse — Where Ideas Meet Innovation.**
+
+</div>
