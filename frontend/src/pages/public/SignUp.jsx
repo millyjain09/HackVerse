@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
-import "./Signup.css";
+import "./SignUp.css";
 import { signup } from "../../features/auth/authSlice";
 /* ── Auth providers ── */
 const authProviders = [
