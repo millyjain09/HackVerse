@@ -1,0 +1,74 @@
+.dd-table { 
+  width: 100%; 
+  border-collapse: separate; 
+  border-spacing: 0; 
+  font-size: 13.5px; 
+}
+
+.dd-table thead th {
+  text-align: left; 
+  font-size: 11px; 
+  font-weight: 700; 
+  text-transform: uppercase;
+  letter-spacing: 0.06em; 
+  color: #7B8A99; 
+  padding: 12px 14px; 
+  border-bottom: 1px solid #E8ECEF;
+  white-space: nowrap;
+}
+
+.dd-table tbody td {
+  padding: 14px 14px; 
+  border-bottom: 1px solid #F1F4F6; 
+  vertical-align: middle; 
+  color: #1F2933;
+  transition: background 0.15s ease;
+}
+
+.dd-table tbody tr:last-child td { 
+  border-bottom: none; 
+}
+
+.dd-table tbody tr:hover td { 
+  background: #F7F9FB; 
+}
+
+.dd-hk-banner {
+  width: 36px; 
+  height: 36px; 
+  border-radius: 12px; 
+  display: flex; 
+  align-items: center;
+  justify-content: center; 
+  font-size: 16px; 
+  flex-shrink: 0;
+  background: #EBF3F5;
+  color: #2A7991;
+  font-weight: 800;
+}
+
+.dd-hk-name-cell { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  font-weight: 600; 
+}
+
+.dd-row-menu-btn {
+  background: none; 
+  border: none; 
+  cursor: pointer; 
+  color: #7B8A99;
+  width: 30px; 
+  height: 30px; 
+  border-radius: 8px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.dd-row-menu-btn:hover { 
+  background: #E8ECEF; 
+  color: #1F2933; 
+}

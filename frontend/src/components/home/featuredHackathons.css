@@ -1,0 +1,49 @@
+.featured-section {
+  padding: 20px 0;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  color: #0E2342;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.view-all-link {
+  color: #0E2342;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(190, 212, 240, 0.9);
+  padding: 8px 18px;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.view-all-link:hover {
+  background: #0E2342;
+  color: #FFFFFF;
+  border-color: #0E2342;
+}
+
+.hackathons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 22px;
+}

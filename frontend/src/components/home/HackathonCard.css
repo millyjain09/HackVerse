@@ -1,0 +1,153 @@
+.hackathon-card {
+  width: 100%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(225, 238, 253, 0.74) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px -8px rgba(14, 35, 66, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: all 0.25s ease;
+  border: 1px solid rgba(196, 217, 242, 0.85);
+  display: flex;
+  flex-direction: column;
+}
+
+.hackathon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -10px rgba(14, 35, 66, 0.14);
+  border-color: rgba(155, 190, 232, 0.95);
+}
+
+.card-image {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0E2342 0%, #17386B 55%, #2F6FED 100%);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  transition: 0.4s ease;
+}
+
+.hackathon-card:hover img {
+  transform: scale(1.05);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  background: linear-gradient(to top, rgba(14, 35, 66, 0.85) 0%, transparent 65%);
+}
+
+.card-overlay h2 {
+  color: #FFFFFF;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  max-width: 92%;
+  margin: 0;
+}
+
+.card-overlay span {
+  color: #BFDBFE;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card-footer div svg {
+  color: #2F6FED;
+  font-size: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.in-progress {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.upcoming {
+  background: #E0EEFF;
+  color: #1D4ED8;
+}
+
+.ongoing,
+.live {
+  background: #FFFFFF;
+  color: #0E2342;
+}
+
+.card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-body h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #0E2342;
+}
+
+.card-body p {
+  font-size: 13.5px;
+  color: #5E7594;
+  line-height: 1.6;
+  min-height: 44px;
+  margin-bottom: 0;
+}
+
+.card-footer {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334B6B;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid rgba(196, 217, 242, 0.7);
+  padding-top: 14px;
+}
+
+.card-footer div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.3;
+}
+
+@media (max-width: 500px) {
+  .card-image {
+    height: 150px;
+  }
+  .card-overlay h2 {
+    font-size: 16px;
+  }
+}

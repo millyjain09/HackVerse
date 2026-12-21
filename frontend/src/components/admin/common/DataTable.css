@@ -1,0 +1,13 @@
+.dd-pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 14px; margin-top: 6px; border-top: 1px solid var(--border);
+  flex-wrap: wrap; gap: 10px;
+}
+.dd-page-btn {
+  width: 32px; height: 32px; border-radius: 9999px; border: 1px solid rgba(190, 212, 240, 0.85);
+  background: rgba(255, 255, 255, 0.88); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px; color: var(--text-muted); transition: all 0.2s ease;
+}
+.dd-page-btn:hover:not(:disabled) { background: #E6F0FD; color: #0E2342; }
+.dd-page-btn.active { background: #0E2342; color: #FFFFFF; border-color: #0E2342; }
+.dd-page-btn:disabled { opacity: 0.4; cursor: not-allowed; }

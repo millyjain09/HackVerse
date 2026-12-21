@@ -1,0 +1,18 @@
+:root {
+  --primary-navy: #0E2342;
+  --primary-teal: #2F6FED;
+  --mint-surface: #E6F0FD;
+  --sky-blue: #2F6FED;
+  --warm-cream: #EEF4FC;
+
+  --white: #FFFFFF;
+
+  --text-dark: #0E2342;
+  --text-muted: #5B7290;
+
+  --border-color: #D4E1F1;
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+}

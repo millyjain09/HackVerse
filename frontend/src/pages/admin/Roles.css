@@ -1,0 +1,42 @@
+.dd-role-card { 
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(227, 239, 253, 0.74) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(196, 217, 242, 0.85); 
+  border-radius: 22px; 
+  padding: 20px; 
+  box-shadow: 0 10px 28px -8px rgba(14, 35, 66, 0.08); 
+  height: 100%; 
+  transition: all 0.2s ease;
+}
+
+.dd-role-card:hover {
+  transform: translateY(-2px);
+  border-color: #2F6FED;
+}
+
+.dd-perm-table th, .dd-perm-table td { 
+  text-align: center; 
+}
+
+.dd-perm-table th:first-child, .dd-perm-table td:first-child { 
+  text-align: left; 
+}
+
+.dd-perm-check {
+  width: 20px; 
+  height: 20px; 
+  border-radius: 6px; 
+  border: 1.5px solid #B8CBE3; 
+  display: inline-flex;
+  align-items: center; 
+  justify-content: center; 
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dd-perm-check.on { 
+  background: #0E2342; 
+  border-color: #0E2342; 
+  color: #FFFFFF; 
+}

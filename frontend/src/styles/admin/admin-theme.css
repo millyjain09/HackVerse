@@ -1,0 +1,36 @@
+.admin-theme {
+  /* Brand — Deep Navy & Soft Glass-Blue */
+  --sidebar-bg: #0E2342;
+  --sidebar-hover: #183868;
+  --sidebar-active: #2F6FED;
+  --bg: #EDF2F8;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --primary: #0E2342;
+  --green: #10B981;
+  --orange: #F59E0B;
+  --red: #EF4444;
+  --text: #0E2342;
+  --text-muted: #5E7594;
+  --text-soft: #8DA2BD;
+  --border: #D4E1F1;
+
+  /* Tints */
+  --primary-tint: #E6F0FD;
+  --green-tint: #DCFCE7;
+  --orange-tint: #FEF3C7;
+  --red-tint: #FEE2E2;
+  --purple: #6366F1;
+  --purple-tint: #EEF2FF;
+  --teal-tint: #E0EEFF;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 76px;
+  --navbar-height: 68px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-card: 0 10px 28px -8px rgba(14, 35, 66, 0.08);
+  --shadow-pop: 0 12px 30px rgba(14, 35, 66, 0.14);
+  --transition: all 0.2s ease;
+}

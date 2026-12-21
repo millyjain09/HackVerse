@@ -1,0 +1,83 @@
+.dd-hk-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); 
+  gap: 20px; 
+}
+
+.dd-hk-card { 
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(227, 239, 253, 0.74) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(196, 217, 242, 0.85); 
+  border-radius: 22px; 
+  overflow: hidden; 
+  box-shadow: 0 10px 28px -8px rgba(14, 35, 66, 0.08); 
+  display: flex; 
+  flex-direction: column; 
+  transition: all 0.25s ease;
+}
+
+.dd-hk-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px -8px rgba(14, 35, 66, 0.14);
+  border-color: #9BBEE8;
+}
+
+.dd-hk-card-banner { 
+  height: 96px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-size: 36px; 
+  background: linear-gradient(135deg, rgba(14, 35, 66, 0.08) 0%, rgba(47, 111, 237, 0.16) 100%);
+}
+
+.dd-hk-card-body { 
+  padding: 20px; 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+}
+
+.dd-hk-card-title { 
+  font-size: 16px; 
+  font-weight: 800; 
+  color: #0E2342; 
+}
+
+.dd-hk-card-meta { 
+  font-size: 12.5px; 
+  color: #5E7594; 
+  display: flex; 
+  justify-content: space-between; 
+}
+
+.dd-view-toggle { 
+  display: flex; 
+  border: 1px solid rgba(196, 217, 242, 0.9); 
+  border-radius: 9999px; 
+  overflow: hidden; 
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 3px;
+}
+
+.dd-view-toggle button { 
+  border: none; 
+  background: transparent; 
+  padding: 6px 12px; 
+  cursor: pointer; 
+  color: #5E7594; 
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.dd-view-toggle button.active { 
+  background: #0E2342; 
+  color: #FFFFFF; 
+  box-shadow: 0 3px 10px rgba(14, 35, 66, 0.22);
+}
