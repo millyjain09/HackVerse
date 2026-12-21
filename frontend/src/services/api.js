@@ -3,7 +3,7 @@ import axios from 'axios';
 // Central Axios instance used by all service files.
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
-  timeout: 15000,
+  timeout: 45000,
   withCredentials: true,
 });
 

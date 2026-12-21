@@ -1,35 +1,127 @@
 import nodemailer from 'nodemailer';
 
 export const getSmtpConfig = () => {
+  const brevoKey = (process.env.BREVO_API_KEY || '').trim();
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
   const user = (process.env.EMAIL_USER || '').trim();
   const pass = (process.env.EMAIL_PASS || '').replace(/\s+/g, '');
-  if (!user || !pass) return null;
+
+  if (!brevoKey && !resendKey && (!user || !pass)) return null;
 
   const customHost = (process.env.SMTP_HOST || '').trim();
   const customPort = Number(process.env.SMTP_PORT) || 0;
   const host = customHost || 'smtp.gmail.com';
   const isDefaultGmail = !customHost && !customPort;
 
-  const candidates = isDefaultGmail
-    ? [
-        { host: 'smtp.gmail.com', port: 465, secure: true },
-        { host: 'smtp.gmail.com', port: 587, secure: false },
-      ]
-    : [
-        {
-          host,
-          port: customPort || 465,
-          secure: process.env.SMTP_SECURE
-            ? process.env.SMTP_SECURE.trim().toLowerCase() === 'true'
-            : (customPort || 465) === 465,
-        },
-      ];
+  const candidates =
+    user && pass
+      ? isDefaultGmail
+        ? [
+            { host: 'smtp.gmail.com', port: 465, secure: true },
+            { host: 'smtp.gmail.com', port: 587, secure: false },
+          ]
+        : [
+            {
+              host,
+              port: customPort || 465,
+              secure: process.env.SMTP_SECURE
+                ? process.env.SMTP_SECURE.trim().toLowerCase() === 'true'
+                : (customPort || 465) === 465,
+            },
+          ]
+      : [];
 
-  return { user, pass, candidates };
+  return {
+    user: user || (process.env.EMAIL_FROM || 'noreply@hackverse.io').trim(),
+    pass,
+    brevoKey,
+    resendKey,
+    candidates,
+  };
+};
+
+const sendViaBrevoApi = async (brevoKey, senderEmail, mailOptions) => {
+  const startedAt = Date.now();
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': brevoKey,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      sender: { name: 'HackVerse', email: senderEmail },
+      to: [{ email: mailOptions.to }],
+      subject: mailOptions.subject,
+      htmlContent: mailOptions.html || undefined,
+      textContent: mailOptions.text || undefined,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data?.message || `Brevo API error (${res.status})`);
+    err.code = `HTTP_${res.status}`;
+    throw err;
+  }
+  return {
+    info: { messageId: data?.messageId || 'brevo-ok', accepted: [mailOptions.to], rejected: [] },
+    host: 'api.brevo.com',
+    port: 443,
+    elapsedMs: Date.now() - startedAt,
+  };
+};
+
+const sendViaResendApi = async (resendKey, senderEmail, mailOptions) => {
+  const startedAt = Date.now();
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${resendKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: mailOptions.from || `HackVerse <${senderEmail}>`,
+      to: [mailOptions.to],
+      subject: mailOptions.subject,
+      html: mailOptions.html || undefined,
+      text: mailOptions.text || undefined,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data?.message || `Resend API error (${res.status})`);
+    err.code = `HTTP_${res.status}`;
+    throw err;
+  }
+  return {
+    info: { messageId: data?.id || 'resend-ok', accepted: [mailOptions.to], rejected: [] },
+    host: 'api.resend.com',
+    port: 443,
+    elapsedMs: Date.now() - startedAt,
+  };
 };
 
 export const sendEmailWithFallback = async (smtp, mailOptions) => {
   let lastError = null;
+
+  if (smtp.brevoKey) {
+    try {
+      return await sendViaBrevoApi(smtp.brevoKey, smtp.user, mailOptions);
+    } catch (err) {
+      lastError = err;
+      console.warn('⚠️ Brevo HTTPS email failed:', err.message);
+    }
+  }
+
+  if (smtp.resendKey) {
+    try {
+      return await sendViaResendApi(smtp.resendKey, smtp.user, mailOptions);
+    } catch (err) {
+      lastError = err;
+      console.warn('⚠️ Resend HTTPS email failed:', err.message);
+    }
+  }
+
   for (let i = 0; i < smtp.candidates.length; i += 1) {
     const { host, port, secure } = smtp.candidates[i];
     const transporter = nodemailer.createTransport({
